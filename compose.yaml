@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db_sql
+    environment:
+      - ConnectionStrings__sql=Server=db_sql;Database=invoicesManagement;User Id=sa;Password=PasswordIntegracionContinua2025#;Encrypt=False;
+
+  db_sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: always
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=PasswordIntegracionContinua2025#
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./sql_invoices_management.sql:/tmp/sql_invoices_management.sql
+
+volumes:
+  sql_data:
+    driver: local
